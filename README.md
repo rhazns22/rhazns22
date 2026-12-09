@@ -4,12 +4,70 @@ I build and operate web systems end to end — from React/TypeScript front ends 
 
 ---
 
-## What I Do
+## Work Highlights
 
-**Platform rebuilds**
-- Rebuild legacy PHP systems on React + TypeScript and Node.js + TypeScript, keeping the screens people already know while untangling permissions, approval flows, and data rules underneath.
-- Migrate live data from legacy databases into new schemas with repeatable, re-runnable migration scripts.
-- Design multi-tenant data isolation with PostgreSQL Row-Level Security.
+_Company work. Names and source code are withheld; only the engineering is described._
+
+### Internal Groupware Rebuild
+
+Replaced a long-running legacy PHP groupware with a new stack while the whole company kept using it every day.
+
+**Engineering notes**
+- Kept the screens and fields people already knew, but redesigned what sat underneath: permissions, department codes, approval rules, and data constraints.
+- Modeled multi-step approval lines with delegated approvers, staged states before final sign-off, and automatic handling of approvals left open across month boundaries.
+- Separated leave balance deduction from approval state so attendance data no longer depended on how a document moved through the approval line.
+- Built re-runnable migration from the legacy database and file storage into the new schema, refreshed from fresh production dumps before cutover.
+- Cut over to a dedicated VPS with office-IP-only access, Let's Encrypt, scheduled DB and file backups, and a DNS switch that changed only the A record so mail kept flowing.
+- Wrote an internal design-token and interaction guide and applied it across the app.
+
+`React` `TypeScript` `Node.js` `MySQL 8` `Nginx` `Linux VPS`
+
+---
+
+### In-House Web Platform
+
+A company-owned web platform designed so that data access rules are enforced by the database, not just by application code.
+
+**Engineering notes**
+- Enforces access boundaries with PostgreSQL Row-Level Security policies, so a missed `WHERE` clause cannot expose rows the caller should not see.
+- Splits database roles by duty (application vs. background worker) with least-privilege grants.
+- Ships versioned SQL migrations with a verification command that checks schema, policies, and grants in multiple modes.
+- Runs secret scanning on every change and documents each false positive by fingerprint, reason, and scope instead of renaming code to silence the scanner.
+- Holds deployment behind explicit gates until the target environment and standards document are signed off.
+
+`TypeScript` `Hono` `PostgreSQL 18` `Row-Level Security` `Gitleaks`
+
+---
+
+### Korean AI Phone Agent (R&D)
+
+Research toward a self-hosted Korean voice agent that can handle inbound phone consultations.
+
+**Engineering notes**
+- Splits the system into a training engine, audio preprocessing (silence trimming and segmentation), and a dialogue engine.
+- Puts licensing first: every dataset carries rights metadata, and training is blocked by default when commercial-use rights are missing.
+- Excludes non-commercial-licensed datasets and toolkits from the pipeline so the result stays usable in a commercial product.
+- Evaluates local LLMs (Ollama) for on-premise inference where call data should not leave the network.
+
+`Python` `Speech Processing` `LLM` `Ollama`
+
+---
+
+### Ad Conversion & Lead Pipeline
+
+Server-side integration that feeds qualified consultations back to an ad platform so campaigns optimize for real leads.
+
+**Engineering notes**
+- Matches conversions by internal lead IDs, so no personal data (names, phone numbers) is sent to the ad platform.
+- Uses an outbox table and a separate sender, staged dormant with zero sends until credentials and test events are verified.
+- Automatically attributes leads to individual ads by enriching combined tracking tokens.
+- Diagnosed long-running workers whose network connections went stale and caused delayed syncs and false failure alerts.
+
+`Node.js` `TypeScript` `Meta Conversions API` `Google Sheets API` `Queue / Worker`
+
+---
+
+## What I Do
 
 **Legacy site operations**
 - Maintain a portfolio of production websites on PHP (Gnuboard, EUC-KR and UTF-8), shared hosting, FTP/SFTP.
@@ -19,16 +77,9 @@ I build and operate web systems end to end — from React/TypeScript front ends 
 **Server & security**
 - Operate Linux VPS environments: Nginx, SSH key-only access, fail2ban, Let's Encrypt, scheduled backups, DNS cutovers.
 - Run web-shell and vulnerability sweeps across sites, contain incidents with reversible, zero-downtime changes first.
-- Scan repositories for secrets before commits and document false positives instead of hiding them.
 
-**Integrations & automation**
-- Server-side ad conversion tracking (Meta Conversions API) matched by internal IDs, with no personal data sent.
-- Lead pipelines between ad platforms, Google Sheets, and consultation apps, including queue/worker troubleshooting.
+**Automation**
 - Browser automation and regression testing with Playwright.
-
-**AI R&D**
-- Researching a Korean AI phone agent in Python, with a data pipeline that blocks training on any data without commercial-use rights.
-- Running local LLMs (Ollama) for internal tooling.
 
 ---
 
